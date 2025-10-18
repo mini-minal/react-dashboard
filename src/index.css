@@ -1,0 +1,441 @@
+/* =============================
+   Global Styles & Font
+============================= */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #ffe6e6;
+}
+
+/* =============================
+   Layout
+============================= */
+.dashboard {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* =============================
+   Sidebar
+============================= */
+.sidebar {
+  width: 250px;
+  background: #fff;
+  color: #000;
+  padding: 20px;
+  transition: left 0.3s ease, opacity 0.3s ease;
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  height: 100%;
+  z-index: 1000;
+  opacity: 1;
+  border-radius: 10px 10px 0 0;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.15);
+}
+
+.sidebar h1 {
+  margin-bottom: 30px;
+  font-size: 18px;
+  font-weight: 600;
+  text-transform: uppercase;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 5px;
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+.sidebar li {
+  margin-bottom: 15px;
+}
+
+.sidebar a {
+  color: #000;
+  text-decoration: none;
+  padding: 8px 12px;
+  display: block;
+  border-radius: 5px;
+  transition: all 0.6s ease;
+}
+
+.sidebar a.active,
+.sidebar a:hover {
+  background: #752b2b;
+  color: #fff;
+}
+
+.sidebar:not(.open) {
+  left: -250px;
+  opacity: 0;
+}
+
+.sidebar-close {
+  display: none;
+  border: none;
+  color: #fff;
+  font-size: 14px;
+  position: absolute;
+  top: 0;
+  right: 0;
+  cursor: pointer;
+  background: #752b2b;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+}
+
+/* =============================
+   Header
+============================= */
+.header {
+  position: fixed;
+  top: 0;
+  left: 290px;
+  right: 0;
+  height: 60px;
+  background: #fff;
+  padding: 12px 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 900;
+  justify-content: space-between;
+  border-radius: 0 0 12px 12px;
+  margin-right: 20px;
+  transition: left 0.3s ease, width 0.3s ease;
+}
+
+.head-content {
+  display: flex;
+  align-items: center;
+}
+
+.head-content h2 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.logout img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  position: relative;
+  top: 4px;
+}
+
+.sidebar:not(.open) ~ .header {
+  left: 0 !important;
+  width: 100% !important;
+}
+
+/* =============================
+   Hamburger Button
+============================= */
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 20px;
+  height: 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  margin-right: 10px;
+  transition: transform 0.3s ease;
+}
+
+.hamburger span {
+  display: block;
+  height: 3px;
+  background: #000;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.hamburger.open .bar1 {
+  transform: rotate(45deg) translate(7px, 5px);
+}
+
+.hamburger.open .bar2 {
+  opacity: 0;
+}
+
+.hamburger.open .bar3 {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* =============================
+   Content Wrapper
+============================= */
+.content-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-left: 270px;
+  margin-top: 70px;
+  padding: 20px;
+  transition: margin-left 0.3s ease;
+}
+
+.sidebar:not(.open) ~ .content-wrapper {
+  margin-left: 0;
+}
+
+.sidebar:not(.open) ~ .content-wrapper .header {
+  left: 20px;
+}
+
+/* =============================
+   Product Cards
+============================= */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.product-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  width: 100%;
+  max-width: 320px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.product-card img {
+  height: 130px;
+  width: 130px;
+  object-fit: contain;
+  margin: 20px auto 0;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.product-card:hover img {
+  transform: scale(1.05);
+}
+
+.content {
+  padding: 18px;
+}
+
+.product-card h2 {
+  font-size: 14px;
+  color: #1a1a1a;
+  margin-bottom: 12px;
+  line-height: 1.4;
+  font-weight: 500;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-height: 62px;
+}
+
+.product-card:hover h2 {
+  color: #752b2b;
+}
+
+.meta-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  gap: 12px;
+}
+
+.category {
+  background: #f0f0f0;
+  color: #666;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: capitalize;
+  transition: all 0.3s ease;
+}
+
+.product-card:hover .category {
+  background: #752b2b;
+  color: white;
+}
+
+.price {
+  font-size: 16px;
+  font-weight: 700;
+  color: #752b2b;
+  transition: color 0.3s ease;
+}
+
+.product-card:hover .price {
+  color: #000;
+}
+
+/* Buttons */
+.buttons {
+  display: flex;
+  gap: 12px;
+  transition: all 0.3s ease;
+}
+
+.buttons a,
+.buttons button {
+  flex: 1;
+  padding: 6px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.buttons a {
+  background: #752b2b;
+  color: white;
+}
+
+.buttons a:hover {
+  background: #a13b3b;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(161, 59, 59, 0.4);
+}
+
+.buttons button {
+  background: #f5f5f5;
+  color: #1a1a1a;
+  border: 2px solid #e0e0e0;
+}
+
+.buttons button:hover {
+  background: #ff6b6b;
+  color: white;
+  border-color: #ff6b6b;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+}
+
+/* =============================
+   Forms & Search
+============================= */
+form {
+  margin: 0 auto;
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+form input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+form button {
+  padding: 10px 20px;
+  background: #752b2b;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+form button:hover {
+  background: #a13b3b;
+}
+
+.serach-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.serach-form input {
+  padding: 15px;
+  border: none;
+  flex: 1 1 0%;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.12);
+}
+
+.serach-form select {
+  padding: 8px;
+  border: none;
+  border-radius: 10px;
+}
+
+/* =============================
+   Responsive
+============================= */
+@media (max-width: 768px) {
+  .sidebar {
+    left: -250px;
+    opacity: 0;
+    width: 200px;
+  }
+
+  .sidebar.open {
+    left: 0;
+    opacity: 1;
+  }
+
+  .sidebar-close {
+    display: block;
+  }
+
+  .header {
+    left: 0;
+    width: 100%;
+  }
+
+  .content-wrapper {
+    margin-left: 0;
+  }
+
+  .sidebar:not(.open) ~ .content-wrapper .header {
+    left: 0;
+  }
+}
+
+@media (max-width: 500px) {
+  .product-card {
+    max-width: 100%;
+  }
+}
+
+/* Input label heading */
+.input-content h3 {
+  font-size: 15px;
+  padding-bottom: 5px;
+  font-weight: 600;
+}
